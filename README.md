@@ -53,9 +53,11 @@ Update:  save     user files from partition 1 (FAT32) and partition 3 (ext4) to 
          restore  the saved files → the loader builds DSM again on the next boot
 ```
 
-Update keeps, from **partition 1**, the config (`user-config.yml` / `loader.json`), `grubenv`, `rsysenv`, logs and anything else that is not part of the loader; from **partition 3**, `initrd-user` (password), `users/` (DSM boot-file cache), `backup/`, `extractor/` and anything else that is not part of the loader. The built DSM payload is left out, so the loader builds it again. GRUB is updated too, which the loaders' own **Update Loader** does not do.
+Update keeps, from **partition 1**, the config (`user-config.yml` / `loader.json`, with the copies Arc 5.0.1 and Arx 2.0.1 keep beside it, such as `loader.json.good`), `grubenv`, `rsysenv`, logs and anything else that is not part of the loader; from **partition 3**, `initrd-user` (password), `users/` (DSM boot-file cache), `backup/`, `extractor/` and anything else that is not part of the loader. The built DSM payload is left out, so the loader builds it again. GRUB is updated too, which the loaders' own **Update Loader** does not do.
 
 For Arc, it also does what Arc's updater does: `arc.builddone` is set to `false`, and the next boot goes to Automated Mode (or Config Mode if the loader was not configured yet).
+
+A damaged `loader.json` (Arc 5.0.0 could leave an empty one after a hard power-off) does not stop the update: Arc/Arx Flash puts the loader's good copy `loader.json.good` back in its place, or, without one, leaves it for the loader to repair on its next start and boots into Config Mode.
 
 ---
 
